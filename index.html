@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMD — Proyectos de Construcción e Inmobiliaria</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand-link">
+      <img src="./assets/dmd-logo.svg" alt="DMD Construcción e Inmobiliaria" class="brand-logo" />
+      <span class="brand-meta" id="zonaSismicaLabel">Bolívar • Normas COVENIN</span>
+    </a>
+    <div class="top-actions">
+      <button id="btnReset" class="btn btn-secondary">Reiniciar</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <h2>Ingeniería, Cómputos Métricos y Gestión de Obras</h2>
+        <p>Plataforma integral de <strong>DMD Proyectos de Construcción e Inmobiliaria</strong>: desde topografía y normas COVENIN hasta presupuesto, ejecución y entrega final.</p>
+      </div>
+      <div class="hero-pills">
+        <span class="hero-pill">Normas COVENIN</span>
+        <span class="hero-pill">APU Regional VE</span>
+        <span class="hero-pill">Módulo Inmobiliaria (Próx.)</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="phase-nav">
+    <span class="phase-group">Proyecto</span>
+    <button class="phase-btn active" data-phase="0">1. Terreno</button>
+    <button class="phase-btn" data-phase="1">2. Topografía y Suelo</button>
+    <button class="phase-btn" data-phase="2">3. Estructura y Techo</button>
+    <button class="phase-btn" data-phase="3">4. Acabados e Inst.</button>
+    <button class="phase-btn" data-phase="4">5. APU y Contrato</button>
+    <span class="phase-group">Ejecución</span>
+    <button class="phase-btn locked" id="btnPhaseAdmin" data-phase="5">6. Personal y HH</button>
+    <span class="phase-group">Finalización</span>
+    <button class="phase-btn locked" id="btnPhaseCierre" data-phase="6">7. Entrega y Cierre</button>
+  </nav>
+
+  <main class="workspace">
+    <section class="panel">
+      <!-- FASE 0 -->
+      <div class="phase-section" id="phase-0">
+        <div class="section-title">Proyecto • Fase 1: Datos Generales y Terreno</div>
+        <div class="grid-2">
+          <div class="field"><label>Nombre del Proyecto</label><input type="text" data-bind="meta.nombre" /></div>
+          <div class="field"><label>Cliente / Propietario</label><input type="text" data-bind="meta.cliente" placeholder="Nombre o empresa" /></div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Modalidad</label>
+            <select data-bind="meta.modalidad">
+              <option value="nueva">Construcción Nueva</option>
+              <option value="remodelacion">Remodelación / Anexo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Corte de Entrega</label>
+            <select data-bind="meta.etapaEntrega">
+              <option value="completa">Llave en mano (Completa)</option>
+              <option value="obra_gris">Etapa 1: Obra Gris</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Región / Estado (Tabulador)</label>
+            <select data-bind="meta.region">
+              <option value="Bolívar">Bolívar</option>
+              <option value="Distrito Capital">Distrito Capital</option>
+              <option value="Zulia">Zulia</option>
+              <option value="Miranda">Miranda</option>
+              <option value="Carabobo">Carabobo</option>
+              <option value="Anzoátegui">Anzoátegui</option>
+              <option value="Lara">Lara</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Largo Terreno (m)</label><input type="number" step="0.5" data-bind="terreno.largo" /></div>
+          <div class="field"><label>Ancho Terreno (m)</label><input type="number" step="0.5" data-bind="terreno.ancho" /></div>
+          <div class="field"><label>Tasa BCV (Bs./USD)</label><input type="number" step="0.01" data-bind="meta.tasaBcv" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Latitud (Google Maps)</label><input type="number" step="0.0001" data-bind="meta.lat" /></div>
+          <div class="field"><label>Longitud (Google Maps)</label><input type="number" step="0.0001" data-bind="meta.lng" /></div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=70" alt="Obras Civiles" />
+            <span>Obras Civiles y Estructura</span>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=70" alt="Supervisión de Obra" />
+            <span>Supervisión e Ingeniería</span>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=70" alt="Proyectos Inmobiliarios" />
+            <span>Desarrollo Inmobiliario</span>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span></span>
+          <button class="btn" data-goto="1">Siguiente: Topografía y Suelo →</button>
+        </div>
+      </div>
+
+      <!-- FASE 1 -->
+      <div class="phase-section hidden" id="phase-1">
+        <div class="section-title">Proyecto • Fase 2: Obras Preliminares, Topografía y Suelo</div>
+        <div class="toggle-box">
+          <div class="toggle-row"><span>¿Hay árboles/palos que talar o destroncar?</span><input type="checkbox" data-bind="terreno.talaArboles" /></div>
+          <div class="conditional-block hidden" id="blkArboles"><div class="field"><label>Cantidad estimada</label><input type="number" data-bind="terreno.cantidadArboles" /></div></div>
+        </div>
+        <div class="toggle-box">
+          <div class="toggle-row"><span>¿Hay construcciones existentes que demoler?</span><input type="checkbox" data-bind="terreno.demolicion" /></div>
+          <div class="conditional-block hidden" id="blkDemolicion"><div class="field"><label>Área a demoler (m²)</label><input type="number" data-bind="terreno.demolicionM2" /></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Topografía del Terreno</label><select data-bind="terreno.topografia"><option value="plano">Plano</option><option value="inclinado">Inclinado (Corte/Talud)</option><option value="montanoso">Montañoso</option></select></div>
+          <div class="field"><label>Tipo de Suelo</label><select data-bind="terreno.tipoSuelo"><option value="arcilloso">Arcilloso</option><option value="arenoso">Arenoso</option><option value="rocoso">Rocoso</option><option value="relleno">Relleno</option></select></div>
+        </div>
+        <div class="conditional-block" id="blkPendiente"><div class="field"><label>Pendiente promedio (°)</label><input type="number" min="0" max="45" data-bind="terreno.pendienteGrados" /></div></div>
+        <div class="toggle-box">
+          <div class="toggle-row"><span>¿Requiere relleno compactado?</span><input type="checkbox" data-bind="terreno.requiereRelleno" /></div>
+          <div class="conditional-block hidden" id="blkRelleno"><div class="field"><label>Espesor de relleno (cm)</label><input type="number" data-bind="terreno.espesorRellenoCm" /></div></div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="0">← Anterior</button>
+          <button class="btn" data-goto="2">Siguiente: Estructura y Techo →</button>
+        </div>
+      </div>
+
+      <!-- FASE 2 -->
+      <div class="phase-section hidden" id="phase-2">
+        <div class="section-title">Proyecto • Fase 3: Infraestructura, Estructura y Techo</div>
+        <div class="grid-3">
+          <div class="field"><label>Largo Construcción (m)</label><input type="number" step="0.5" data-bind="estructura.largoConst" /></div>
+          <div class="field"><label>Ancho Construcción (m)</label><input type="number" step="0.5" data-bind="estructura.anchoConst" /></div>
+          <div class="field"><label>N° de Plantas</label><input type="number" min="1" max="10" data-bind="estructura.plantas" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Sistema Estructural</label><select data-bind="estructura.sistemaEstructural"><option value="concreto">Concreto Armado (Cabillas)</option><option value="acero">Acero Estructural (IPN / Tubos)</option></select></div>
+          <div class="field"><label>Fundación</label><select data-bind="estructura.fundacion"><option value="zapatas">Zapatas Aisladas</option><option value="losa_flotante">Losa Flotante</option></select></div>
+        </div>
+        <div id="blkConcreto">
+          <div class="grid-3">
+            <div class="field"><label>Concreto Piso (f'c)</label><select data-bind="estructura.concretoPisoFc"><option value="150">150 kg/cm²</option><option value="180">180 kg/cm²</option><option value="210">210 kg/cm²</option></select></div>
+            <div class="field"><label>Concreto Est. (f'c)</label><select data-bind="estructura.concretoEstFc"><option value="210">210 kg/cm²</option><option value="230">230 kg/cm²</option><option value="250">250 kg/cm²</option></select></div>
+            <div class="field"><label>Columna Lado (cm)</label><input type="number" data-bind="estructura.columnaLadoCm" /></div>
+          </div>
+          <div class="field"><label>Calibre Cabilla Principal</label><select data-bind="estructura.cabillaPulg"><option value="0.375">3/8"</option><option value="0.5">1/2"</option><option value="0.625">5/8"</option></select></div>
+        </div>
+        <div id="blkAcero" class="hidden"><div class="field"><label>Perfil de Acero</label><select data-bind="estructura.tipoPerfilAcero"><option value="tubo_estructural">Tubo Estructural</option><option value="viga_ipn">Viga IPN</option><option value="omega">Correa / Omega</option></select></div></div>
+        <div class="grid-3">
+          <div class="field"><label>Espesor Losa (cm)</label><input type="number" data-bind="estructura.losaEspesorCm" /></div>
+          <div class="field"><label>Tipo de Techo</label><select data-bind="estructura.techoTipo"><option value="platabanda">Platabanda</option><option value="dos_aguas_cumbrera">Dos aguas</option><option value="machihembrado">Machihembrado</option><option value="acerolit">Acerolit / Zinc</option></select></div>
+          <div class="field"><label>Pendiente Techo (°)</label><input type="number" min="0" max="45" data-bind="estructura.techoPendienteGrados" /></div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="1">← Anterior</button>
+          <button class="btn" data-goto="3">Siguiente: Acabados →</button>
+        </div>
+      </div>
+
+      <!-- FASE 3 -->
+      <div class="phase-section hidden" id="phase-3">
+        <div class="section-title">Proyecto • Fase 4: Albañilería, Acabados e Instalaciones</div>
+        <div class="grid-3">
+          <div class="field"><label>Bloque (cm)</label><select data-bind="acabados.bloqueEspesor"><option value="10">10 cm</option><option value="12">12 cm</option><option value="15">15 cm</option></select></div>
+          <div class="field"><label>Tipo de Friso</label><select data-bind="acabados.tipoFriso"><option value="friso_rustico">Friso Rústico</option><option value="friso_liso">Friso Liso</option><option value="friso_esponjeado">Friso Esponjeado</option><option value="pasta_encamisado">Encamisado / Pasta</option></select></div>
+          <div class="field"><label>Acabado de Piso</label><select data-bind="acabados.tipoPiso"><option value="ceramica">Cerámica</option><option value="porcelanato">Porcelanato</option><option value="granito">Granito</option><option value="rustico">Rústico</option></select></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Cant. Puertas</label><input type="number" data-bind="acabados.puertasCant" /></div>
+          <div class="field"><label>Ancho Puerta (m)</label><input type="number" step="0.05" data-bind="acabados.puertaAncho" /></div>
+          <div class="field"><label>Alto Puerta (m)</label><input type="number" step="0.05" data-bind="acabados.puertaAlto" /></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Cant. Ventanas</label><input type="number" data-bind="acabados.ventanasCant" /></div>
+          <div class="field"><label>Ancho Ventana (m)</label><input type="number" step="0.05" data-bind="acabados.ventanaAncho" /></div>
+          <div class="field"><label>Alto Ventana (m)</label><input type="number" step="0.05" data-bind="acabados.ventanaAlto" /></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Equipos 220V</label><input type="number" data-bind="instalaciones.equipos220v" /></div>
+          <div class="field"><label>Cable 220V (AWG)</label><select data-bind="instalaciones.cable220vAwg"><option value="8">#8</option><option value="10">#10</option><option value="12">#12</option><option value="14">#14</option></select></div>
+          <div class="field"><label>Aguas Negras</label><select data-bind="instalaciones.diametroAguasNegras"><option value="3">3"</option><option value="4">4"</option><option value="6">6"</option></select></div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="2">← Anterior</button>
+          <button class="btn" data-goto="4">Ver APU y Contrato →</button>
+        </div>
+      </div>
+
+      <!-- FASE 4 -->
+      <div class="phase-section hidden" id="phase-4">
+        <div class="section-title">Proyecto • Fase 5: Cómputos, APU y Contrato</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Cód.</th><th>Descripción</th><th class="num">Cant.</th><th class="num">P.U.</th><th class="num">Total USD</th></tr></thead>
+            <tbody id="apuTableBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px; text-align:right; font-size:0.9rem;">
+          <div>Subtotal Directo: <strong id="apuSubtotal">$0.00</strong></div>
+          <div>Admin. y Utilidad (25%): <strong id="apuAdmin">$0.00</strong></div>
+          <div style="font-size:1.1rem; color:var(--accent-amber); margin-top:4px;">Total Contrato: <strong id="apuTotal">$0.00</strong></div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="3">← Anterior</button>
+          <button class="btn btn-success" id="btnAprobar">Aprobar Obra y Pasar a Ejecución ✓</button>
+        </div>
+      </div>
+
+      <!-- FASE 5 -->
+      <div class="phase-section hidden" id="phase-5">
+        <div class="section-title">Ejecución • Fase 6: Personal y Horas-Hombre</div>
+        <div class="grid-3">
+          <div class="field"><label>Cargo / Oficio</label><select id="newRol"><option>Ingeniero Residente</option><option>Arquitecto</option><option>Maestro de Obra</option><option>Albañil / Frizador</option><option>Cabillero / Soldador</option><option>Electricista</option><option>Plomero</option><option>Carpintero / Ebanista</option><option>Obrero / Ayudante</option></select></div>
+          <div class="field"><label>Cantidad</label><input type="number" id="newCant" value="1" min="1" /></div>
+          <div class="field"><label>Días</label><input type="number" id="newDias" value="10" min="1" /></div>
+        </div>
+        <button class="btn" id="btnAddPersonal">+ Agregar Personal</button>
+        <div class="table-wrap">
+          <table class="data-table" style="margin-top:12px;">
+            <thead><tr><th>Rol</th><th class="num">Cant.</th><th class="num">Días</th><th class="num">Total HH</th><th class="num">Costo USD</th><th></th></tr></thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px; text-align:right; font-size:0.95rem;">
+          <div>Total Esfuerzo: <strong id="adminTotalHH">0 HH</strong></div>
+          <div>Costo Mano de Obra: <strong id="adminTotalCost">$0.00</strong></div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="4">← Contrato</button>
+          <button class="btn" data-goto="6">Siguiente: Cierre →</button>
+        </div>
+      </div>
+
+      <!-- FASE 6 -->
+      <div class="phase-section hidden" id="phase-6">
+        <div class="section-title">Finalización • Fase 7: Entrega y Acta de Cierre</div>
+        <div class="field"><label>Gasto Real Ejecutado (USD)</label><input type="number" step="0.01" data-bind="cierre.gastoRealUSD" placeholder="0.00" /></div>
+        <div class="summary-box">
+          <div class="grid-3">
+            <div><span class="kpi-label">Presupuestado</span><div class="kpi-val" id="cierrePresupuesto">$0.00</div></div>
+            <div><span class="kpi-label">Desviación</span><div class="kpi-val" id="cierreDesviacion">Sin registrar</div></div>
+            <div><span class="kpi-label">Checklist</span><div class="kpi-val" id="cierreEstado">0/5</div></div>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="toggle-box"><div class="toggle-row"><span>Inspección estructural aprobada</span><input type="checkbox" data-bind="cierre.chkEstructura" /></div></div>
+          <div class="toggle-box"><div class="toggle-row"><span>Pruebas eléctricas 110V / 220V verificadas</span><input type="checkbox" data-bind="cierre.chkElectricidad" /></div></div>
+          <div class="toggle-box"><div class="toggle-row"><span>Pruebas hidráulicas y sanitarias verificadas</span><input type="checkbox" data-bind="cierre.chkSanitarias" /></div></div>
+          <div class="toggle-box"><div class="toggle-row"><span>Acabados, puertas y ventanas conformes</span><input type="checkbox" data-bind="cierre.chkAcabados" /></div></div>
+          <div class="toggle-box"><div class="toggle-row"><span>Limpieza final y retiro de escombros</span><input type="checkbox" data-bind="cierre.chkLimpieza" /></div></div>
+        </div>
+        <div class="field"><label>Observaciones de Entrega</label><textarea rows="3" data-bind="cierre.observaciones"></textarea></div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="5">← Ejecución</button>
+          <button class="btn btn-success" id="btnPrintActa">Imprimir / PDF Acta de Entrega</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel panel-sticky">
+      <div class="section-title">Proyecto en Vivo</div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Área Const.</div><div class="kpi-val" id="kpiArea">0 m²</div></div>
+        <div class="kpi-card amber"><div class="kpi-label">Cemento Est.</div><div class="kpi-val" id="kpiCemento">0 sacos</div></div>
+        <div class="kpi-card"><div class="kpi-label">Bloques (+5%)</div><div class="kpi-val" id="kpiBloques">0 und</div></div>
+        <div class="kpi-card amber"><div class="kpi-label">Presupuesto Ref.</div><div class="kpi-val" id="kpiTotalUSD">$0.00</div><div style="font-size:0.74rem; color:var(--text-muted);" id="kpiTotalBS">Bs. 0.00</div></div>
+      </div>
+      <div class="cad-box"><div class="cad-box-title"><span>Plano en Planta (CAD)</span><span>Escala auto</span></div><svg id="cadSvg" viewBox="0 0 360 180"></svg></div>
+      <div class="cad-box"><div class="cad-box-title"><span>Perfil Topográfico / Talud</span><span id="topoMeta">Plano</span></div><svg id="topoSvg" viewBox="0 0 360 145"></svg></div>
+      <div class="cad-box">
+        <div class="cad-box-title"><span>Ubicación Satelital</span><span><a id="mapsLink" href="#" target="_blank" style="color:var(--accent-blue); margin-right:8px;">Maps ↗</a><a id="earthLink" href="#" target="_blank" style="color:var(--accent-amber);">Earth ↗</a></span></div>
+        <iframe id="mapFrame" class="map-frame" loading="lazy"></iframe>
+      </div>
+      <div class="section-title" style="font-size:0.88rem;">Alertas Normas COVENIN</div>
+      <div class="alert-list" id="alertList"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

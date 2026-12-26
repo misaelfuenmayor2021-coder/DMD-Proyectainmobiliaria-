@@ -1,0 +1,52 @@
+{
+  "regiones": {
+    "Bolívar": {
+      "factor_costo": 1.0,
+      "zona_sismica": "Zona 2 (Baja-Moderada)",
+      "referencia": "CIV Bolívar / Sur-Oriente"
+    },
+    "Distrito Capital": {
+      "factor_costo": 1.15,
+      "zona_sismica": "Zona 5 (Alta)",
+      "referencia": "CIV Caracas / Capital"
+    },
+    "Zulia": {
+      "factor_costo": 1.08,
+      "zona_sismica": "Zona 3 (Moderada)",
+      "referencia": "CIV Zulia / Occidental"
+    },
+    "Miranda": {
+      "factor_costo": 1.12,
+      "zona_sismica": "Zona 5 (Alta)",
+      "referencia": "CIV Miranda"
+    },
+    "Carabobo": {
+      "factor_costo": 1.06,
+      "zona_sismica": "Zona 4 (Intermedia-Alta)",
+      "referencia": "CIV Carabobo"
+    },
+    "Anzoátegui": {
+      "factor_costo": 1.04,
+      "zona_sismica": "Zona 5 (Alta)",
+      "referencia": "CIV Anzoátegui"
+    },
+    "Lara": {
+      "factor_costo": 1.02,
+      "zona_sismica": "Zona 4 (Intermedia-Alta)",
+      "referencia": "CIV Lara"
+    }
+  },
+  "fcas_porcentaje": 45,
+  "administracion_utilidad_pct": 25,
+  "tarifas_mano_obra_hora_usd": {
+    "Ingeniero Residente": 12.0,
+    "Arquitecto": 12.0,
+    "Maestro de Obra": 6.5,
+    "Albañil / Frizador": 4.2,
+    "Cabillero / Soldador": 4.8,
+    "Electricista": 5.0,
+    "Plomero": 5.0,
+    "Carpintero / Ebanista": 4.5,
+    "Obrero / Ayudante": 2.8
+  }
+}
