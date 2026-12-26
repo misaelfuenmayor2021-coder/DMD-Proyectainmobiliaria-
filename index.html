@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMD — Proyectos de Construcción e Inmobiliaria</title>
+  <style>
+    :root {
+      --bg-dark: #090e1a;
+      --bg-panel: #131c31;
+      --bg-card: #1b2842;
+      --border: #2a3a5c;
+      --accent-amber: #f59e0b;
+      --accent-amber-hover: #d97706;
+      --accent-blue: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      background: rgba(9, 14, 26, 0.96);
+      border-bottom: 2px solid var(--accent-amber);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+    .brand-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; flex-wrap: wrap; }
+    .brand-logo { height: 42px; width: auto; display: block; }
+    .brand-meta {
+      font-size: 0.78rem;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* Hero visual de construcción */
+    .hero {
+      position: relative;
+      min-height: 195px;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px 20px;
+      background:
+        linear-gradient(120deg, rgba(9,14,26,0.92) 0%, rgba(19,28,49,0.78) 55%, rgba(245,158,11,0.32) 100%),
+        url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-content {
+      max-width: 1560px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .hero h2 { font-size: clamp(1.3rem, 2.8vw, 1.95rem); font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+    .hero p { font-size: 0.92rem; color: #e2e8f0; max-width: 680px; margin-top: 6px; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--accent-amber);
+      color: #fde68a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* Barra de fases */
+    .phase-nav {
+      display: flex;
+      gap: 6px;
+      padding: 12px 18px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      align-items: center;
+      -webkit-overflow-scrolling: touch;
+    }
+    .phase-group {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent-blue);
+      font-weight: 800;
+      padding: 0 6px;
+      border-left: 2px solid var(--accent-blue);
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+    .phase-group:first-child { margin-left: 0; border-left: none; padding-left: 0; }
+
+    .phase-btn {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .phase-btn:hover { border-color: var(--accent-blue); color: #fff; }
+    .phase-btn.active {
+      background: var(--accent-amber);
+      color: #090e1a;
+      border-color: var(--accent-amber);
+      font-weight: 800;
+    }
+    .phase-btn.locked { opacity: 0.45; }
+
+    /* Workspace Responsivo */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+      gap: 18px;
+      padding: 18px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; padding: 14px; }
+      .panel-sticky { position: static !important; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 10px 12px; }
+      .brand-logo { height: 34px; }
+      .hero { min-height: 160px; padding: 16px 12px; }
+      .workspace { padding: 10px; gap: 12px; }
+      .panel { padding: 14px; }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+    }
+    .panel-sticky { position: sticky; top: 72px; align-self: start; }
+
+    .section-title {
+      font-size: 1.04rem;
+      color: var(--accent-amber);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+    .field input, .field select, .field textarea {
+      background: #090e1a;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .toggle-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .toggle-row span { font-size: 0.88rem; font-weight: 600; }
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent-amber); cursor: pointer; }
+    .conditional-block { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+    .btn {
+      background: var(--accent-amber);
+      color: #090e1a;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--accent-amber-hover); }
+    .btn-secondary { background: #2a3a5c; color: var(--text-main); }
+    .btn-secondary:hover { background: #3b4f7a; }
+    .btn-success { background: var(--ok); color: #052e16; }
+
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .kpi-card {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .kpi-card.amber { border-left-color: var(--accent-amber); }
+    .kpi-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 1.08rem; font-weight: 800; margin-top: 2px; }
+
+    .cad-box {
+      background: #071224;
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 9px;
+      margin-bottom: 12px;
+    }
+    .cad-box-title {
+      font-size: 0.72rem;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cad-box svg { width: 100%; height: auto; display: block; border-radius: 4px; }
+    .map-frame { width: 100%; height: 170px; border: 0; border-radius: 6px; background: #090e1a; }
+
+    .alert-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .alert-item { font-size: 0.8rem; padding: 8px 10px; border-radius: 6px; border-left: 4px solid; }
+    .alert-ok { background: rgba(34, 197, 94, 0.12); border-color: var(--ok); color: #bbf7d0; }
+    .alert-warn { background: rgba(245, 158, 11, 0.12); border-color: var(--warn); color: #fde68a; }
+    .alert-danger { background: rgba(239, 68, 68, 0.14); border-color: var(--danger); color: #fecaca; }
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; min-width: 440px; }
+    .data-table th, .data-table td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+    .data-table th { color: var(--accent-blue); font-weight: 700; }
+    .data-table td.num, .data-table th.num { text-align: right; }
+
+    .summary-box {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 680px) { .gallery-grid { grid-template-columns: 1fr; } }
+    .gallery-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 115px;
+      border: 1px solid var(--border);
+      background: #090e1a;
+    }
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-card span {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(9,14,26,0.92));
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 16px 8px 6px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      .topbar, .hero, .phase-nav, .step-footer, .panel-sticky { display: none !important; }
+      .workspace { display: block; padding: 0; }
+      body { background: #fff; color: #000; }
+      .panel { background: #fff; border: none; color: #000; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand-link">
+      <!-- Logo SVG inline: nunca falla ni se rompe en GitHub Pages -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" class="brand-logo" aria-label="DMD Construcción e Inmobiliaria">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#d97706" />
+          </linearGradient>
+        </defs>
+        <rect x="4" y="8" width="48" height="48" rx="10" fill="#0f172a" stroke="url(#goldGrad)" stroke-width="2.5"/>
+        <path d="M16 44 L16 24 L26 16 L36 24 L36 44 Z" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M26 44 L26 28 L42 20 L42 44 Z" fill="rgba(245,158,11,0.22)" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="12" y1="44" x2="46" y2="44" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
+        <text x="64" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="900" fill="#f8fafc" letter-spacing="2">DMD</text>
+        <text x="64" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#f59e0b" letter-spacing="1.1">CONSTRUCCIÓN E INMOBILIARIA</text>
+      </svg>
+      <span class="brand-meta" id="zonaSismicaLabel">Bolívar • Normas COVENIN</span>
+    </a>
+    <div class="top-actions">
+      <button id="btnReset" class="btn btn-secondary">Reiniciar</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <h2>Ingeniería, Cómputos Métricos y Gestión de Obras</h2>
+        <p>Plataforma integral de <strong>DMD Proyectos de Construcción e Inmobiliaria</strong>: desde topografía y normas COVENIN hasta presupuesto, ejecución y entrega final.</p>
+      </div>
+      <div class="hero-pills">
+        <span class="hero-pill">Normas COVENIN</span>
+        <span class="hero-pill">APU Regional VE</span>
+        <span class="hero-pill">Módulo Inmobiliaria (Próx.)</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="phase-nav">
+    <span class="phase-group">Proyecto</span>
+    <button class="phase-btn active" data-phase="0">1. Terreno</button>
+    <button class="phase-btn" data-phase="1">2. Topografía y Suelo</button>
+    <button class="phase-btn" data-phase="2">3. Estructura y Techo</button>
+    <button class="phase-btn" data-phase="3">4. Acabados e Inst.</button>
+    <button class="phase-btn" data-phase="4">5. APU y Contrato</button>
+    <span class="phase-group">Ejecución</span>
+    <button class="phase-btn locked" id="btnPhaseAdmin" data-phase="5">6. Personal y HH</button>
+    <span class="phase-group">Finalización</span>
+    <button class="phase-btn locked" id="btnPhaseCierre" data-phase="6">7. Entrega y Cierre</button>
+  </nav>
+
+  <main class="workspace">
+    <section class="panel">
+      <!-- FASE 0 -->
+      <div class="phase-section" id="phase-0">
+        <div class="section-title">Proyecto • Fase 1: Datos Generales y Terreno</div>
+        <div class="grid-2">
+          <div class="field"><label>Nombre del Proyecto</label><input type="text" data-bind="meta.nombre" /></div>
+          <div class="field"><label>Cliente / Propietario</label><input type="text" data-bind="meta.cliente" placeholder="Nombre o empresa" /></div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Modalidad</label>
+            <select data-bind="meta.modalidad">
+              <option value="nueva">Construcción Nueva</option>
+              <option value="remodelacion">Remodelación / Anexo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Corte de Entrega</label>
+            <select data-bind="meta.etapaEntrega">
+              <option value="completa">Llave en mano (Completa)</option>
+              <option value="obra_gris">Etapa 1: Obra Gris</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Región / Estado (Tabulador)</label>
+            <select data-bind="meta.region">
+              <option value="Bolívar">Bolívar</option>
+              <option value="Distrito Capital">Distrito Capital</option>
+              <option value="Zulia">Zulia</option>
+              <option value="Miranda">Miranda</option>
+              <option value="Carabobo">Carabobo</option>
+              <option value="Anzoátegui">Anzoátegui</option>
+              <option value="Lara">Lara</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Largo Terreno (m)</label><input type="number" step="0.5" data-bind="terreno.largo" /></div>
+          <div class="field"><label>Ancho Terreno (m)</label><input type="number" step="0.5" data-bind="terreno.ancho" /></div>
+          <div class="field"><label>Tasa BCV (Bs./USD)</label><input type="number" step="0.01" data-bind="meta.tasaBcv" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Latitud (Google Maps)</label><input type="number" step="0.0001" data-bind="meta.lat" /></div>
+          <div class="field"><label>Longitud (Google Maps)</label><input type="number" step="0.0001" data-bind="meta.lng" /></div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=70" alt="Obras Civiles" />
+            <span>Obras Civiles y Estructura</span>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=70" alt="Supervisión de Obra" />
+            <span>Supervisión e Ingeniería</span>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=70" alt="Proyectos Inmobiliarios" />
+            <span>Desarrollo Inmobiliario</span>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span></span>
+          <button class="btn" data-goto="1">Siguiente: Topografía y Suelo →</button>
+        </div>
+      </div>
+
+      <!-- FASE 1 -->
+      <div class="phase-section hidden" id="phase-1">
+        <div class="section-title">Proyecto • Fase 2: Obras Preliminares, Topografía y Suelo</div>
+        <div class="toggle-box">
+          <div class="toggle-row"><span>¿Hay árboles/palos que talar o destroncar?</span><input type="checkbox" data-bind="terreno.talaArboles" /></div>
+          <div class="conditional-block hidden" id="blkArboles"><div class="field"><label>Cantidad estimada</label><input type="number" data-bind="terreno.cantidadArboles" /></div></div>
+        </div>
+        <div class="toggle-box">
+          <div class="toggle-row"><span>¿Hay construcciones existentes que demoler?</span><input type="checkbox" data-bind="terreno.demolicion" /></div>
+          <div class="conditional-block hidden" id="blkDemolicion"><div class="field"><label>Área a demoler (m²)</label><input type="number" data-bind="terreno.demolicionM2" /></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Topografía del Terreno</label><select data-bind="terreno.topografia"><option value="plano">Plano</option><option value="inclinado">Inclinado (Corte/Talud)</option><option value="montanoso">Montañoso</option></select></div>
+          <div class="field"><label>Tipo de Suelo</label><select data-bind="terreno.tipoSuelo"><option value="arcilloso">Arcilloso</option><option value="arenoso">Arenoso</option><option value="rocoso">Rocoso</option><option value="relleno">Relleno</option></select></div>
+        </div>
+        <div class="conditional-block" id="blkPendiente"><div class="field"><label>Pendiente promedio (°)</label><input type="number" min="0" max="45" data-bind="terreno.pendienteGrados" /></div></div>
+        <div class="toggle-box">
+          <div class="toggle-row"><span>¿Requiere relleno compactado?</span><input type="checkbox" data-bind="terreno.requiereRelleno" /></div>
+          <div class="conditional-block hidden" id="blkRelleno"><div class="field"><label>Espesor de relleno (cm)</label><input type="number" data-bind="terreno.espesorRellenoCm" /></div></div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="0">← Anterior</button>
+          <button class="btn" data-goto="2">Siguiente: Estructura y Techo →</button>
+        </div>
+      </div>
+
+      <!-- FASE 2 -->
+      <div class="phase-section hidden" id="phase-2">
+        <div class="section-title">Proyecto • Fase 3: Infraestructura, Estructura y Techo</div>
+        <div class="grid-3">
+          <div class="field"><label>Largo Construcción (m)</label><input type="number" step="0.5" data-bind="estructura.largoConst" /></div>
+          <div class="field"><label>Ancho Construcción (m)</label><input type="number" step="0.5" data-bind="estructura.anchoConst" /></div>
+          <div class="field"><label>N° de Plantas</label><input type="number" min="1" max="10" data-bind="estructura.plantas" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Sistema Estructural</label><select data-bind="estructura.sistemaEstructural"><option value="concreto">Concreto Armado (Cabillas)</option><option value="acero">Acero Estructural (IPN / Tubos)</option></select></div>
+          <div class="field"><label>Fundación</label><select data-bind="estructura.fundacion"><option value="zapatas">Zapatas Aisladas</option><option value="losa_flotante">Losa Flotante</option></select></div>
+        </div>
+        <div id="blkConcreto">
+          <div class="grid-3">
+            <div class="field"><label>Concreto Piso (f'c)</label><select data-bind="estructura.concretoPisoFc"><option value="150">150 kg/cm²</option><option value="180">180 kg/cm²</option><option value="210">210 kg/cm²</option></select></div>
+            <div class="field"><label>Concreto Est. (f'c)</label><select data-bind="estructura.concretoEstFc"><option value="210">210 kg/cm²</option><option value="230">230 kg/cm²</option><option value="250">250 kg/cm²</option></select></div>
+            <div class="field"><label>Columna Lado (cm)</label><input type="number" data-bind="estructura.columnaLadoCm" /></div>
+          </div>
+          <div class="field"><label>Calibre Cabilla Principal</label><select data-bind="estructura.cabillaPulg"><option value="0.375">3/8"</option><option value="0.5">1/2"</option><option value="0.625">5/8"</option></select></div>
+        </div>
+        <div id="blkAcero" class="hidden"><div class="field"><label>Perfil de Acero</label><select data-bind="estructura.tipoPerfilAcero"><option value="tubo_estructural">Tubo Estructural</option><option value="viga_ipn">Viga IPN</option><option value="omega">Correa / Omega</option></select></div></div>
+        <div class="grid-3">
+          <div class="field"><label>Espesor Losa (cm)</label><input type="number" data-bind="estructura.losaEspesorCm" /></div>
+          <div class="field"><label>Tipo de Techo</label><select data-bind="estructura.techoTipo"><option value="platabanda">Platabanda</option><option value="dos_aguas_cumbrera">Dos aguas</option><option value="machihembrado">Machihembrado</option><option value="acerolit">Acerolit / Zinc</option></select></div>
+          <div class="field"><label>Pendiente Techo (°)</label><input type="number" min="0" max="45" data-bind="estructura.techoPendienteGrados" /></div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="1">← Anterior</button>
+          <button class="btn" data-goto="3">Siguiente: Acabados →</button>
+        </div>
+      </div>
+
+      <!-- FASE 3 -->
+      <div class="phase-section hidden" id="phase-3">
+        <div class="section-title">Proyecto • Fase 4: Albañilería, Acabados e Instalaciones</div>
+        <div class="grid-3">
+          <div class="field"><label>Bloque (cm)</label><select data-bind="acabados.bloqueEspesor"><option value="10">10 cm</option><option value="12">12 cm</option><option value="15">15 cm</option></select></div>
+          <div class="field"><label>Tipo de Friso</label><select data-bind="acabados.tipoFriso"><option value="friso_rustico">Friso Rústico</option><option value="friso_liso">Friso Liso</option><option value="friso_esponjeado">Friso Esponjeado</option><option value="pasta_encamisado">Encamisado / Pasta</option></select></div>
+          <div class="field"><label>Acabado de Piso</label><select data-bind="acabados.tipoPiso"><option value="ceramica">Cerámica</option><option value="porcelanato">Porcelanato</option><option value="granito">Granito</option><option value="rustico">Rústico</option></select></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Cant. Puertas</label><input type="number" data-bind="acabados.puertasCant" /></div>
+          <div class="field"><label>Ancho Puerta (m)</label><input type="number" step="0.05" data-bind="acabados.puertaAncho" /></div>
+          <div class="field"><label>Alto Puerta (m)</label><input type="number" step="0.05" data-bind="acabados.puertaAlto" /></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Cant. Ventanas</label><input type="number" data-bind="acabados.ventanasCant" /></div>
+          <div class="field"><label>Ancho Ventana (m)</label><input type="number" step="0.05" data-bind="acabados.ventanaAncho" /></div>
+          <div class="field"><label>Alto Ventana (m)</label><input type="number" step="0.05" data-bind="acabados.ventanaAlto" /></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Equipos 220V</label><input type="number" data-bind="instalaciones.equipos220v" /></div>
+          <div class="field"><label>Cable 220V (AWG)</label><select data-bind="instalaciones.cable220vAwg"><option value="8">#8</option><option value="10">#10</option><option value="12">#12</option><option value="14">#14</option></select></div>
+          <div class="field"><label>Aguas Negras</label><select data-bind="instalaciones.diametroAguasNegras"><option value="3">3"</option><option value="4">4"</option><option value="6">6"</option></select></div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="2">← Anterior</button>
+          <button class="btn" data-goto="4">Ver APU y Contrato →</button>
+        </div>
+      </div>
+
+      <!-- FASE 4 -->
+      <div class="phase-section hidden" id="phase-4">
+        <div class="section-title">Proyecto • Fase 5: Cómputos, APU y Contrato</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Cód.</th><th>Descripción</th><th class="num">Cant.</th><th class="num">P.U.</th><th class="num">Total USD</th></tr></thead>
+            <tbody id="apuTableBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px; text-align:right; font-size:0.9rem;">
+          <div>Subtotal Directo: <strong id="apuSubtotal">$0.00</strong></div>
+          <div>Admin. y Utilidad (25%): <strong id="apuAdmin">$0.00</strong></div>
+          <div style="font-size:1.1rem; color:var(--accent-amber); margin-top:4px;">Total Contrato: <strong id="apuTotal">$0.00</strong></div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="3">← Anterior</button>
+          <button class="btn btn-success" id="btnAprobar">Aprobar Obra y Pasar a Ejecución ✓</button>
+        </div>
+      </div>
+
+      <!-- FASE 5 -->
+      <div class="phase-section hidden" id="phase-5">
+        <div class="section-title">Ejecución • Fase 6: Personal y Horas-Hombre</div>
+        <div class="grid-3">
+          <div class="field"><label>Cargo / Oficio</label><select id="newRol"><option>Ingeniero Residente</option><option>Arquitecto</option><option>Maestro de Obra</option><option>Albañil / Frizador</option><option>Cabillero / Soldador</option><option>Electricista</option><option>Plomero</option><option>Carpintero / Ebanista</option><option>Obrero / Ayudante</option></select></div>
+          <div class="field"><label>Cantidad</label><input type="number" id="newCant" value="1" min="1" /></div>
+          <div class="field"><label>Días</label><input type="number" id="newDias" value="10" min="1" /></div>
+        </div>
+        <button class="btn" id="btnAddPersonal">+ Agregar Personal</button>
+        <div class="table-wrap">
+          <table class="data-table" style="margin-top:12px;">
+            <thead><tr><th>Rol</th><th class="num">Cant.</th><th class="num">Días</th><th class="num">Total HH</th><th class="num">Costo USD</th><th></th></tr></thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px; text-align:right; font-size:0.95rem;">
+          <div>Total Esfuerzo: <strong id="adminTotalHH">0 HH</strong></div>
+          <div>Costo Mano de Obra: <strong id="adminTotalCost">$0.00</strong></div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="4">← Contrato</button>
+          <button class="btn" data-goto="6">Siguiente: Cierre →</button>
+        </div>
+      </div>
+
+      <!-- FASE 6 -->
+      <div class="phase-section hidden" id="phase-6">
+        <div class="section-title">Finalización • Fase 7: Entrega y Acta de Cierre</div>
+        <div class="field"><label>Gasto Real Ejecutado (USD)</label><input type="number" step="0.01" data-bind="cierre.gastoRealUSD" placeholder="0.00" /></div>
+        <div class="summary-box">
+          <div class="grid-3">
+            <div><span class="kpi-label">Presupuestado</span><div class="kpi-val" id="cierrePresupuesto">$0.00</div></div>
+            <div><span class="kpi-label">Desviación</span><div class="kpi-val" id="cierreDesviacion">Sin registrar</div></div>
+            <div><span class="kpi-label">Checklist</span><div class="kpi-val" id="cierreEstado">0/5</div></div>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="toggle-box"><div class="toggle-row"><span>Inspección estructural aprobada</span><input type="checkbox" data-bind="cierre.chkEstructura" /></div></div>
+          <div class="toggle-box"><div class="toggle-row"><span>Pruebas eléctricas 110V / 220V verificadas</span><input type="checkbox" data-bind="cierre.chkElectricidad" /></div></div>
+          <div class="toggle-box"><div class="toggle-row"><span>Pruebas hidráulicas y sanitarias verificadas</span><input type="checkbox" data-bind="cierre.chkSanitarias" /></div></div>
+          <div class="toggle-box"><div class="toggle-row"><span>Acabados, puertas y ventanas conformes</span><input type="checkbox" data-bind="cierre.chkAcabados" /></div></div>
+          <div class="toggle-box"><div class="toggle-row"><span>Limpieza final y retiro de escombros</span><input type="checkbox" data-bind="cierre.chkLimpieza" /></div></div>
+        </div>
+        <div class="field"><label>Observaciones de Entrega</label><textarea rows="3" data-bind="cierre.observaciones"></textarea></div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" data-goto="5">← Ejecución</button>
+          <button class="btn btn-success" id="btnPrintActa">Imprimir / PDF Acta de Entrega</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel panel-sticky">
+      <div class="section-title">Proyecto en Vivo</div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Área Const.</div><div class="kpi-val" id="kpiArea">0 m²</div></div>
+        <div class="kpi-card amber"><div class="kpi-label">Cemento Est.</div><div class="kpi-val" id="kpiCemento">0 sacos</div></div>
+        <div class="kpi-card"><div class="kpi-label">Bloques (+5%)</div><div class="kpi-val" id="kpiBloques">0 und</div></div>
+        <div class="kpi-card amber"><div class="kpi-label">Presupuesto Ref.</div><div class="kpi-val" id="kpiTotalUSD">$0.00</div><div style="font-size:0.74rem; color:var(--text-muted);" id="kpiTotalBS">Bs. 0.00</div></div>
+      </div>
+      <div class="cad-box"><div class="cad-box-title"><span>Plano en Planta (CAD)</span><span>Escala auto</span></div><svg id="cadSvg" viewBox="0 0 360 180"></svg></div>
+      <div class="cad-box"><div class="cad-box-title"><span>Perfil Topográfico / Talud</span><span id="topoMeta">Plano</span></div><svg id="topoSvg" viewBox="0 0 360 145"></svg></div>
+      <div class="cad-box">
+        <div class="cad-box-title"><span>Ubicación Satelital</span><span><a id="mapsLink" href="#" target="_blank" style="color:var(--accent-blue); margin-right:8px;">Maps ↗</a><a id="earthLink" href="#" target="_blank" style="color:var(--accent-amber);">Earth ↗</a></span></div>
+        <iframe id="mapFrame" class="map-frame" loading="lazy"></iframe>
+      </div>
+      <div class="section-title" style="font-size:0.88rem;">Alertas Normas COVENIN</div>
+      <div class="alert-list" id="alertList"></div>
+    </aside>
+  </main>
+
+  <script>
+    const normas = {
+      dosificaciones_concreto_por_m3: {
+        "150": { cemento_sacos_42_5kg: 6.0, arena_m3: 0.56, piedra_m3: 0.84 },
+        "180": { cemento_sacos_42_5kg: 7.0, arena_m3: 0.52, piedra_m3: 0.80 },
+        "210": { cemento_sacos_42_5kg: 8.0, arena_m3: 0.48, piedra_m3: 0.78 },
+        "230": { cemento_sacos_42_5kg: 8.5, arena_m3: 0.46, piedra_m3: 0.76 },
+        "250": { cemento_sacos_42_5kg: 9.0, arena_m3: 0.45, piedra_m3: 0.75 }
+      },
+      morteros_por_m2: {
+        pega_bloque_10: { cemento_sacos: 0.14, arena_m3: 0.018 },
+        pega_bloque_12: { cemento_sacos: 0.17, arena_m3: 0.022 },
+        pega_bloque_15: { cemento_sacos: 0.21, arena_m3: 0.026 },
+        friso_rustico: { cemento_sacos: 0.16, arena_m3: 0.020 },
+        friso_liso: { cemento_sacos: 0.22, arena_m3: 0.022 },
+        friso_esponjeado: { cemento_sacos: 0.20, arena_m3: 0.021 },
+        pasta_encamisado: { cemento_sacos: 0.05, arena_m3: 0.005 }
+      },
+      bloques_por_m2: { "10": 12.5, "12": 12.5, "15": 12.5 },
+      reglas_minimas: {
+        puerta_altura_min_m: 2.10, puerta_ancho_min_m: 0.70,
+        losa_piso_espesor_min_cm: 10, columna_lado_min_1_planta_cm: 20, columna_lado_min_multinivel_cm: 30,
+        cabilla_min_multinivel_pulg: 0.625, cable_min_tomas_awg: 12, cable_min_220v_awg: 10,
+        tuberia_aguas_negras_unifamiliar_pulg: 4, tuberia_aguas_negras_multiresidencial_pulg: 6
+      }
+    };
+
+    const precios = {
+      precios: {
+        cemento_saco_42_5kg: 9.50, arena_lavada_m3: 28.00, piedra_picada_m3: 32.00,
+        bloque_10_und: 0.55, bloque_12_und: 0.65, bloque_15_und: 0.80,
+        malla_truckson_paño: 42.00, cabilla_1_2_6m: 8.20, cabilla_5_8_6m: 12.90,
+        viga_ipn_m: 26.00, tubo_estructural_m: 18.50, alambre_amarre_kg: 2.40, clavos_kg: 2.80,
+        ceramica_m2: 11.00, porcelanato_m2: 22.00, granito_m2: 38.00, pego_saco: 5.50,
+        excavacion_m3: 14.00, relleno_compactado_m3: 18.00, demolicion_m2: 16.00, tala_arbol_und: 45.00,
+        punto_electrico_und: 28.00, punto_sanitario_und: 35.00, puerta_und: 140.00, ventana_m2: 85.00,
+        techo_platabanda_m2: 75.00, techo_machihembrado_m2: 58.00, techo_acerolit_m2: 32.00
+      }
+    };
+
+    const tabuladores = {
+      regiones: {
+        "Bolívar": { factor_costo: 1.00, zona_sismica: "Zona 2 (Baja-Moderada)" },
+        "Distrito Capital": { factor_costo: 1.15, zona_sismica: "Zona 5 (Alta)" },
+        "Zulia": { factor_costo: 1.08, zona_sismica: "Zona 3 (Moderada)" },
+        "Miranda": { factor_costo: 1.12, zona_sismica: "Zona 5 (Alta)" },
+        "Carabobo": { factor_costo: 1.06, zona_sismica: "Zona 4 (Intermedia-Alta)" },
+        "Anzoátegui": { factor_costo: 1.04, zona_sismica: "Zona 5 (Alta)" },
+        "Lara": { factor_costo: 1.02, zona_sismica: "Zona 4 (Intermedia-Alta)" }
+      },
+      fcas_porcentaje: 45, administracion_utilidad_pct: 25,
+      tarifas_mano_obra_hora_usd: {
+        "Ingeniero Residente": 12.00, "Arquitecto": 12.00, "Maestro de Obra": 6.50,
+        "Albañil / Frizador": 4.20, "Cabillero / Soldador": 4.80, "Electricista": 5.00,
+        "Plomero": 5.00, "Carpintero / Ebanista": 4.50, "Obrero / Ayudante": 2.80
+      }
+    };
+
+    const STORAGE_KEY = 'dmd_obra_inmo_ve_v3';
+    const defaultState = {
+      faseActual: 0, proyectoAprobado: false,
+      meta: { nombre: 'Vivienda Unifamiliar DMD', cliente: '', modalidad: 'nueva', etapaEntrega: 'completa', region: 'Bolívar', lat: 8.1292, lng: -63.5409, tasaBcv: 55.00 },
+      terreno: { largo: 10, ancho: 10, talaArboles: false, cantidadArboles: 2, demolicion: false, demolicionM2: 0, topografia: 'inclinado', pendienteGrados: 8, requiereRelleno: false, espesorRellenoCm: 20, tipoSuelo: 'arcilloso' },
+      estructura: { plantas: 1, largoConst: 6, anchoConst: 6, alturaPared: 2.8, sistemaEstructural: 'concreto', fundacion: 'zapatas', zapataLargo: 1.0, zapataAncho: 1.0, zapataProf: 1.2, cantidadZapatas: 6, losaEspesorCm: 10, concretoPisoFc: '180', concretoEstFc: '210', columnaLadoCm: 25, cabillaPulg: '0.5', tipoPerfilAcero: 'tubo_estructural', techoTipo: 'platabanda', techoPendienteGrados: 15 },
+      acabados: { bloqueEspesor: '12', puertasCant: 4, puertaAncho: 0.85, puertaAlto: 2.10, ventanasCant: 4, ventanaAncho: 1.20, ventanaAlto: 1.00, tipoFriso: 'friso_liso', tipoPiso: 'ceramica' },
+      instalaciones: { puntosLuz: 8, puntosTomas: 10, cableTomasAwg: 12, equipos220v: 2, cable220vAwg: 10, piezasSanitarias: 4, diametroAguasNegras: 4, tipoEdificacionSanitaria: 'unifamiliar' },
+      personal: [
+        { rol: 'Maestro de Obra', cantidad: 1, horasDia: 8, dias: 15 },
+        { rol: 'Albañil / Frizador', cantidad: 2, horasDia: 8, dias: 15 },
+        { rol: 'Obrero / Ayudante', cantidad: 2, horasDia: 8, dias: 15 }
+      ],
+      cierre: { gastoRealUSD: 0, chkEstructura: false, chkElectricidad: false, chkSanitarias: false, chkAcabados: false, chkLimpieza: false, observaciones: '' }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const p = JSON.parse(raw);
+        return Object.assign(JSON.parse(JSON.stringify(defaultState)), p, {
+          meta: Object.assign({}, defaultState.meta, p.meta || {}),
+          terreno: Object.assign({}, defaultState.terreno, p.terreno || {}),
+          estructura: Object.assign({}, defaultState.estructura, p.estructura || {}),
+          acabados: Object.assign({}, defaultState.acabados, p.acabados || {}),
+          instalaciones: Object.assign({}, defaultState.instalaciones, p.instalaciones || {}),
+          cierre: Object.assign({}, defaultState.cierre, p.cierre || {})
+        });
+      } catch (e) { return JSON.parse(JSON.stringify(defaultState)); }
+    }
+    let state = loadState();
+    let lastMapCoords = '';
+    const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const setByPath = (o, p, v) => { const k = p.split('.'); let c = o; for (let i = 0; i < k.length - 1; i++) c = c[k[i]]; c[k[k.length - 1]] = v; };
+    const getByPath = (o, p) => p.split('.').reduce((a, k) => a && a[k], o);
+
+    function calcularProyecto() {
+      const t = state.terreno, e = state.estructura, a = state.acabados;
+      const areaTerreno = t.largo * t.ancho;
+      let volCorteM3 = 0, volRellenoM3 = 0, alturaTaludM = 0;
+      if (t.topografia !== 'plano' && t.pendienteGrados > 0) {
+        alturaTaludM = t.largo * Math.tan((t.pendienteGrados * Math.PI) / 180);
+        volCorteM3 = (areaTerreno * alturaTaludM * 0.5) * 1.25;
+      }
+      if (t.requiereRelleno && t.espesorRellenoCm > 0) volRellenoM3 = areaTerreno * (t.espesorRellenoCm / 100) * 1.20;
+      const areaBase = e.largoConst * e.anchoConst;
+      const areaTotalConstruccion = areaBase * e.plantas;
+      const volExcavacionZapatas = e.fundacion === 'zapatas' ? e.zapataLargo * e.zapataAncho * e.zapataProf * e.cantidadZapatas : areaBase * 0.35;
+      const volConcretoPiso = areaBase * (e.losaEspesorCm / 100);
+      const dosPiso = normas.dosificaciones_concreto_por_m3[e.concretoPisoFc] || normas.dosificaciones_concreto_por_m3['180'];
+      const mallaTrucksonPanos = Math.ceil((areaBase * 1.12) / 12);
+      const volZapatasConcreto = e.fundacion === 'zapatas' ? e.zapataLargo * e.zapataAncho * 0.4 * e.cantidadZapatas : 0;
+      const ladoColM = e.columnaLadoCm / 100;
+      const volColumnas = e.sistemaEstructural === 'concreto' ? (ladoColM * ladoColM * e.alturaPared * e.cantidadZapatas * e.plantas) : 0;
+      const volConcretoEstructural = volZapatasConcreto + volColumnas;
+      const dosEst = normas.dosificaciones_concreto_por_m3[e.concretoEstFc] || normas.dosificaciones_concreto_por_m3['210'];
+      const cementoConcretoSacos = (volConcretoPiso * dosPiso.cemento_sacos_42_5kg) + (volConcretoEstructural * dosEst.cemento_sacos_42_5kg);
+      const arenaConcretoM3 = (volConcretoPiso * dosPiso.arena_m3) + (volConcretoEstructural * dosEst.arena_m3);
+      const piedraConcretoM3 = (volConcretoPiso * dosPiso.piedra_m3) + (volConcretoEstructural * dosEst.piedra_m3);
+      const perimetro = 2 * (e.largoConst + e.anchoConst);
+      const areaParedesNeta = Math.max(0, (perimetro * e.alturaPared * e.plantas) - (a.puertasCant * a.puertaAncho * a.puertaAlto) - (a.ventanasCant * a.ventanaAncho * a.ventanaAlto));
+      const areaVentanas = a.ventanasCant * a.ventanaAncho * a.ventanaAlto;
+      const totalBloques = Math.ceil(areaParedesNeta * (normas.bloques_por_m2[a.bloqueEspesor] || 12.5) * 1.05);
+      const morteroPega = normas.morteros_por_m2['pega_bloque_' + a.bloqueEspesor] || normas.morteros_por_m2.pega_bloque_12;
+      const morteroFriso = normas.morteros_por_m2[a.tipoFriso] || normas.morteros_por_m2.friso_liso;
+      const areaFriso = areaParedesNeta * 2;
+      const cementoMorteroSacos = (areaParedesNeta * morteroPega.cemento_sacos) + (areaFriso * morteroFriso.cemento_sacos);
+      const arenaMorteroM3 = (areaParedesNeta * morteroPega.arena_m3) + (areaFriso * morteroFriso.arena_m3);
+      const areaTechoReal = (e.techoTipo !== 'platabanda' && e.techoPendienteGrados > 0) ? areaBase / Math.cos((e.techoPendienteGrados * Math.PI) / 180) : areaBase;
+      const cabillasEst = e.sistemaEstructural === 'concreto' ? Math.ceil(volConcretoEstructural * 18 + areaBase * 1.2) : 0;
+      const perfilesAceroM = e.sistemaEstructural === 'acero' ? Math.ceil((e.cantidadZapatas * e.alturaPared * e.plantas) + perimetro) : 0;
+      const alambreKg = Math.ceil(Math.max(4, cabillasEst * 0.6 + mallaTrucksonPanos * 0.5));
+      const clavosKg = Math.ceil(Math.max(3, areaBase * 0.2));
+      return {
+        areaTerreno, alturaTaludM, volCorteM3, volRellenoM3, areaBase, areaTotalConstruccion,
+        volExcavacionZapatas, mallaTrucksonPanos, areaVentanas, totalBloques, areaTechoReal,
+        totalCementoSacos: Math.ceil(cementoConcretoSacos + cementoMorteroSacos),
+        totalArenaM3: Number((arenaConcretoM3 + arenaMorteroM3).toFixed(2)),
+        totalPiedraM3: Number(piedraConcretoM3.toFixed(2)),
+        cabillasEst, perfilesAceroM, alambreKg, clavosKg
+      };
+    }
+
+    function validarCovenin() {
+      const r = normas.reglas_minimas, alertas = [], e = state.estructura, a = state.acabados, i = state.instalaciones;
+      if (a.puertaAlto < r.puerta_altura_min_m) alertas.push({ nivel: 'warn', msg: `Puerta con altura de ${a.puertaAlto} m inferior al mínimo COVENIN (${r.puerta_altura_min_m} m).` });
+      if (a.puertaAncho < r.puerta_ancho_min_m) alertas.push({ nivel: 'warn', msg: `Ancho de puerta (${a.puertaAncho} m) por debajo del mínimo (${r.puerta_ancho_min_m} m).` });
+      if (e.losaEspesorCm < r.losa_piso_espesor_min_cm) alertas.push({ nivel: 'danger', msg: `Espesor de losa (${e.losaEspesorCm} cm) menor al mínimo (${r.losa_piso_espesor_min_cm} cm).` });
+      if (e.plantas >= 2) {
+        if (e.columnaLadoCm < r.columna_lado_min_multinivel_cm) alertas.push({ nivel: 'danger', msg: `Alerta Antisísmica COVENIN 1756: Para ${e.plantas} plantas, columna de ${e.columnaLadoCm} cm es insuficiente (mín. ${r.columna_lado_min_multinivel_cm} cm).` });
+        if (Number(e.cabillaPulg) < r.cabilla_min_multinivel_pulg && e.sistemaEstructural === 'concreto') alertas.push({ nivel: 'danger', msg: `Alerta Antisísmica: Para ${e.plantas} plantas se recomienda cabilla mín. 5/8".` });
+      } else if (e.columnaLadoCm < r.columna_lado_min_1_planta_cm && e.sistemaEstructural === 'concreto') {
+        alertas.push({ nivel: 'warn', msg: `Columna de ${e.columnaLadoCm} cm menor al mínimo sugerido (${r.columna_lado_min_1_planta_cm} cm).` });
+      }
+      if (i.equipos220v > 0 && Number(i.cable220vAwg) > r.cable_min_220v_awg) alertas.push({ nivel: 'danger', msg: `COVENIN 200: Equipos 220V requieren cable #10 AWG o más grueso (actual: #${i.cable220vAwg}).` });
+      if (Number(i.diametroAguasNegras) < r.tuberia_aguas_negras_unifamiliar_pulg) alertas.push({ nivel: 'warn', msg: `Tubería principal de aguas negras menor a ${r.tuberia_aguas_negras_unifamiliar_pulg}".` });
+      if (alertas.length === 0) alertas.push({ nivel: 'ok', msg: 'Cumple con todos los parámetros mínimos COVENIN evaluados.' });
+      return alertas;
+    }
+
+    function calcularAPU(calc) {
+      const p = precios.precios, reg = tabuladores.regiones[state.meta.region] || { factor_costo: 1.0, zona_sismica: 'N/A' };
+      const f = reg.factor_costo, partidas = [];
+      if (state.terreno.talaArboles) partidas.push({ cod: 'PRE-01', desc: 'Tala y destronque de árboles', und: 'und', cant: state.terreno.cantidadArboles, pu: p.tala_arbol_und * f });
+      if (state.terreno.demolicion && state.terreno.demolicionM2 > 0) partidas.push({ cod: 'PRE-02', desc: 'Demolición y bote de escombros', und: 'm²', cant: state.terreno.demolicionM2, pu: p.demolicion_m2 * f });
+      if (calc.volCorteM3 > 0) partidas.push({ cod: 'MOV-01', desc: 'Corte y bote de tierra (talud)', und: 'm³', cant: Number(calc.volCorteM3.toFixed(2)), pu: p.excavacion_m3 * f });
+      if (calc.volRellenoM3 > 0) partidas.push({ cod: 'MOV-02', desc: 'Relleno y compactación', und: 'm³', cant: Number(calc.volRellenoM3.toFixed(2)), pu: p.relleno_compactado_m3 * f });
+      partidas.push({ cod: 'EST-01', desc: 'Excavación para fundaciones', und: 'm³', cant: Number(calc.volExcavacionZapatas.toFixed(2)), pu: p.excavacion_m3 * f });
+      partidas.push({ cod: 'MAT-01', desc: 'Cemento Gris (sacos 42.5 kg)', und: 'saco', cant: calc.totalCementoSacos, pu: p.cemento_saco_42_5kg * f });
+      partidas.push({ cod: 'MAT-02', desc: 'Arena lavada / cernida', und: 'm³', cant: calc.totalArenaM3, pu: p.arena_lavada_m3 * f });
+      partidas.push({ cod: 'MAT-03', desc: 'Piedra picada', und: 'm³', cant: calc.totalPiedraM3, pu: p.piedra_picada_m3 * f });
+      partidas.push({ cod: 'MAT-04', desc: 'Malla Truckson', und: 'paño', cant: calc.mallaTrucksonPanos, pu: p.malla_truckson_paño * f });
+      if (state.estructura.sistemaEstructural === 'concreto') {
+        partidas.push({ cod: 'EST-02', desc: 'Acero de refuerzo (cabillas 6m)', und: 'cabilla', cant: calc.cabillasEst, pu: (state.estructura.cabillaPulg === '0.625' ? p.cabilla_5_8_6m : p.cabilla_1_2_6m) * f });
+      } else {
+        partidas.push({ cod: 'EST-02', desc: 'Perfiles / tubos estructurales', und: 'm', cant: calc.perfilesAceroM, pu: (state.estructura.tipoPerfilAcero === 'viga_ipn' ? p.viga_ipn_m : p.tubo_estructural_m) * f });
+      }
+      partidas.push({ cod: 'CON-01', desc: 'Alambre de amarre y clavos', und: 'kg', cant: calc.alambreKg + calc.clavosKg, pu: ((p.alambre_amarre_kg + p.clavos_kg) / 2) * f });
+      const pb = state.acabados.bloqueEspesor === '15' ? p.bloque_15_und : (state.acabados.bloqueEspesor === '10' ? p.bloque_10_und : p.bloque_12_und);
+      partidas.push({ cod: 'ALB-01', desc: `Bloques ${state.acabados.bloqueEspesor} cm`, und: 'und', cant: calc.totalBloques, pu: pb * f });
+      const pt = state.estructura.techoTipo === 'machihembrado' ? p.techo_machihembrado_m2 : (state.estructura.techoTipo === 'acerolit' ? p.techo_acerolit_m2 : p.techo_platabanda_m2);
+      partidas.push({ cod: 'TEC-01', desc: `Techo (${state.estructura.techoTipo})`, und: 'm²', cant: Number(calc.areaTechoReal.toFixed(2)), pu: pt * f });
+      partidas.push({ cod: 'CAR-01', desc: 'Puertas', und: 'und', cant: state.acabados.puertasCant, pu: p.puerta_und * f });
+      partidas.push({ cod: 'CAR-02', desc: 'Ventanas', und: 'm²', cant: Number(calc.areaVentanas.toFixed(2)), pu: p.ventana_m2 * f });
+      partidas.push({ cod: 'INS-01', desc: 'Puntos eléctricos (110V/220V)', und: 'pto', cant: state.instalaciones.puntosLuz + state.instalaciones.puntosTomas + state.instalaciones.equipos220v, pu: p.punto_electrico_und * f });
+      partidas.push({ cod: 'INS-02', desc: 'Puntos sanitarios', und: 'pto', cant: state.instalaciones.piezasSanitarias, pu: p.punto_sanitario_und * f });
+      if (state.meta.etapaEntrega === 'completa' && state.acabados.tipoPiso !== 'rustico') {
+        const ppiso = state.acabados.tipoPiso === 'granito' ? p.granito_m2 : (state.acabados.tipoPiso === 'porcelanato' ? p.porcelanato_m2 : p.ceramica_m2);
+        partidas.push({ cod: 'ACA-01', desc: `Piso (${state.acabados.tipoPiso})`, und: 'm²', cant: Number(calc.areaTotalConstruccion.toFixed(2)), pu: (ppiso + p.pego_saco * 0.25) * f });
+      }
+      let subtotalDirecto = 0;
+      partidas.forEach(x => { x.total = Number((x.cant * x.pu).toFixed(2)); subtotalDirecto += x.total; });
+      const adminUtilidad = subtotalDirecto * (tabuladores.administracion_utilidad_pct / 100);
+      const totalUSD = subtotalDirecto + adminUtilidad;
+      return { partidas, subtotalDirecto, adminUtilidad, totalUSD, totalBS: totalUSD * state.meta.tasaBcv, regionInfo: reg };
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminTableBody');
+      if (!tbody) return;
+      let sumHH = 0, sumCost = 0;
+      const fcas = 1 + (tabuladores.fcas_porcentaje / 100);
+      tbody.innerHTML = state.personal.map((p, idx) => {
+        const tarifa = tabuladores.tarifas_mano_obra_hora_usd[p.rol] || 3.5;
+        const hh = p.cantidad * p.horasDia * p.dias;
+        const costo = hh * tarifa * fcas;
+        sumHH += hh; sumCost += costo;
+        return `<tr><td>${p.rol}</td><td class="num">${p.cantidad}</td><td class="num">${p.dias}</td><td class="num">${hh} HH</td><td class="num">$${costo.toFixed(2)}</td><td class="num"><button class="btn-secondary" data-remove-idx="${idx}" style="padding:3px 7px;border-radius:6px;border:0;cursor:pointer;">✕</button></td></tr>`;
+      }).join('');
+      document.getElementById('adminTotalHH').textContent = `${sumHH} Horas-Hombre`;
+      document.getElementById('adminTotalCost').textContent = `$${sumCost.toFixed(2)} (incl. ${tabuladores.fcas_porcentaje}% FCAS)`;
+    }
+
+    function updateAll() {
+      const calc = calcularProyecto(), alertas = validarCovenin(), apu = calcularAPU(calc);
+      document.getElementById('kpiArea').textContent = `${calc.areaTotalConstruccion.toFixed(1)} m²`;
+      document.getElementById('kpiCemento').textContent = `${calc.totalCementoSacos} sacos`;
+      document.getElementById('kpiBloques').textContent = `${calc.totalBloques} und`;
+      document.getElementById('kpiTotalUSD').textContent = `$${apu.totalUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('kpiTotalBS').textContent = `Bs. ${apu.totalBS.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('zonaSismicaLabel').textContent = `${state.meta.region} • ${apu.regionInfo.zona_sismica}`;
+      document.getElementById('alertList').innerHTML = alertas.map(a => `<div class="alert-item alert-${a.nivel}">${a.msg}</div>`).join('');
+
+      const coords = `${state.meta.lat},${state.meta.lng}`;
+      document.getElementById('mapsLink').href = `https://www.google.com/maps?q=${coords}`;
+      document.getElementById('earthLink').href = `https://earth.google.com/web/@${coords},500a,800d,35y,0h,0t,0r`;
+      if (lastMapCoords !== coords) { lastMapCoords = coords; document.getElementById('mapFrame').src = `https://maps.google.com/maps?q=${coords}&z=16&output=embed`; }
+
+      // CAD
+      const tL = Math.max(1, state.terreno.largo), tA = Math.max(1, state.terreno.ancho);
+      const scale = Math.min(300 / tL, 140 / tA);
+      const rw = tL * scale, rh = tA * scale, ox = (360 - rw) / 2, oy = (180 - rh) / 2;
+      const cw = Math.min(rw, state.estructura.largoConst * scale), ch = Math.min(rh, state.estructura.anchoConst * scale);
+      const cx = ox + (rw - cw) / 2, cy = oy + (rh - ch) / 2;
+      document.getElementById('cadSvg').innerHTML = `<rect x="0" y="0" width="360" height="180" fill="#071224"/><rect x="${ox}" y="${oy}" width="${rw}" height="${rh}" fill="none" stroke="#38bdf8" stroke-dasharray="5,4" stroke-width="1.5"/><text x="${ox+rw/2}" y="${oy-5}" fill="#38bdf8" font-size="10" text-anchor="middle">Terreno: ${tL}m × ${tA}m</text><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2"/><text x="${cx+cw/2}" y="${cy+ch/2}" fill="#fde68a" font-size="11" font-weight="bold" text-anchor="middle">Obra ${state.estructura.largoConst}×${state.estructura.anchoConst}m</text><text x="${cx+cw/2}" y="${cy+ch/2+13}" fill="#94a3b8" font-size="9" text-anchor="middle">${state.estructura.plantas} planta(s)</text>`;
+
+      // Topo
+      const rise = state.terreno.topografia === 'plano' ? 0 : Math.min(75, (state.terreno.pendienteGrados / 45) * 75 + (calc.alturaTaludM > 0 ? 12 : 0));
+      const yTop = 120 - rise;
+      document.getElementById('topoMeta').textContent = state.terreno.topografia === 'plano' ? 'Plano (0°)' : `Pend. ${state.terreno.pendienteGrados}° • Corte ${calc.volCorteM3.toFixed(1)} m³`;
+      document.getElementById('topoSvg').innerHTML = `<rect x="0" y="0" width="360" height="145" fill="#071224"/><polygon points="30,120 330,120 330,${yTop}" fill="${rise>0?'rgba(245,158,11,0.22)':'rgba(56,189,248,0.15)'}" stroke="#f59e0b" stroke-width="2"/><line x1="30" y1="120" x2="330" y2="120" stroke="#38bdf8" stroke-width="2"/>${rise>0?`<text x="180" y="${120-rise/3+4}" fill="#fde68a" font-size="10" text-anchor="middle">Corte: ${calc.volCorteM3.toFixed(1)} m³</text>`:`<text x="180" y="106" fill="#38bdf8" font-size="10" text-anchor="middle">Terreno plano sin corte</text>`}`;
+
+      document.getElementById('apuTableBody').innerHTML = apu.partidas.map(x => `<tr><td>${x.cod}</td><td>${x.desc}</td><td class="num">${x.cant} ${x.und}</td><td class="num">$${x.pu.toFixed(2)}</td><td class="num">$${x.total.toFixed(2)}</td></tr>`).join('');
+      document.getElementById('apuSubtotal').textContent = `$${apu.subtotalDirecto.toFixed(2)}`;
+      document.getElementById('apuAdmin').textContent = `$${apu.adminUtilidad.toFixed(2)}`;
+      document.getElementById('apuTotal').textContent = `$${apu.totalUSD.toFixed(2)} / Bs. ${apu.totalBS.toLocaleString('es-VE', { minimumFractionDigits: 2 })}`;
+
+      document.getElementById('cierrePresupuesto').textContent = `$${apu.totalUSD.toFixed(2)}`;
+      const real = Number(state.cierre.gastoRealUSD) || 0, desv = real - apu.totalUSD;
+      const cd = document.getElementById('cierreDesviacion');
+      cd.textContent = real > 0 ? `${desv >= 0 ? '+' : ''}$${desv.toFixed(2)}` : 'Sin registrar';
+      cd.style.color = desv > 0 ? '#ef4444' : '#22c55e';
+      const done = [state.cierre.chkEstructura, state.cierre.chkElectricidad, state.cierre.chkSanitarias, state.cierre.chkAcabados, state.cierre.chkLimpieza].filter(Boolean).length;
+      document.getElementById('cierreEstado').textContent = `${done}/5 verificaciones`;
+      renderAdminTable();
+      if (state.proyectoAprobado) {
+        document.getElementById('btnPhaseAdmin').classList.remove('locked');
+        document.getElementById('btnPhaseCierre').classList.remove('locked');
+      }
+    }
+
+    function toggleConditionals() {
+      document.getElementById('blkArboles').classList.toggle('hidden', !state.terreno.talaArboles);
+      document.getElementById('blkDemolicion').classList.toggle('hidden', !state.terreno.demolicion);
+      document.getElementById('blkPendiente').classList.toggle('hidden', state.terreno.topografia === 'plano');
+      document.getElementById('blkRelleno').classList.toggle('hidden', !state.terreno.requiereRelleno);
+      document.getElementById('blkAcero').classList.toggle('hidden', state.estructura.sistemaEstructural !== 'acero');
+      document.getElementById('blkConcreto').classList.toggle('hidden', state.estructura.sistemaEstructural !== 'concreto');
+    }
+
+    function syncInputs() {
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const val = getByPath(state, el.dataset.bind);
+        if (el.type === 'checkbox') el.checked = Boolean(val);
+        else if (val !== undefined) el.value = val;
+      });
+      toggleConditionals();
+    }
+
+    function showPhase(idx) {
+      if ((idx === 5 || idx === 6) && !state.proyectoAprobado) { alert('Primero aprueba el proyecto en la Fase 5 (APU y Contrato).'); return; }
+      state.faseActual = idx; saveState();
+      document.querySelectorAll('.phase-section').forEach((s, i) => s.classList.toggle('hidden', i !== idx));
+      document.querySelectorAll('.phase-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+
+    document.querySelectorAll('[data-bind]').forEach(el => {
+      el.addEventListener('input', () => {
+        let val = el.type === 'checkbox' ? el.checked : el.value;
+        if (el.type === 'number') val = Number(val) || 0;
+        setByPath(state, el.dataset.bind, val); saveState(); toggleConditionals(); updateAll();
+      });
+    });
+    document.querySelectorAll('.phase-btn').forEach(b => b.addEventListener('click', () => showPhase(Number(b.dataset.phase))));
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showPhase(Number(b.dataset.goto))));
+    document.getElementById('btnAprobar').addEventListener('click', () => {
+      state.proyectoAprobado = true; saveState();
+      document.getElementById('btnPhaseAdmin').classList.remove('locked');
+      document.getElementById('btnPhaseCierre').classList.remove('locked');
+      alert('Proyecto y Contrato Aprobados. Se han desbloqueado Ejecución y Finalización.');
+      showPhase(5);
+    });
+    document.getElementById('btnPrintActa').addEventListener('click', () => window.print());
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (confirm('¿Reiniciar todos los datos?')) { localStorage.removeItem(STORAGE_KEY); state = loadState(); syncInputs(); updateAll(); showPhase(0); }
+    });
+    document.getElementById('btnAddPersonal').addEventListener('click', () => {
+      state.personal.push({ rol: document.getElementById('newRol').value, cantidad: Number(document.getElementById('newCant').value) || 1, horasDia: 8, dias: Number(document.getElementById('newDias').value) || 10 });
+      saveState(); renderAdminTable();
+    });
+    document.getElementById('adminTableBody').addEventListener('click', (e) => {
+      if (e.target.dataset.removeIdx !== undefined) { state.personal.splice(Number(e.target.dataset.removeIdx), 1); saveState(); renderAdminTable(); }
+    });
+
+    syncInputs(); updateAll();
+  </script>
+</body>
+</html>
